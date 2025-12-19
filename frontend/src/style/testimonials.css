@@ -1,0 +1,198 @@
+/* =========================================
+   TESTIMONIALS SECTION (REPLACE THIS BLOCK)
+   ========================================= */
+
+.testimonials-section {
+  position: relative;
+  padding: 80px 0 100px;
+  overflow: hidden;
+  background: #020617; /* Matches your dark theme */
+  font-family: 'Inter', sans-serif;
+  border-top: 1px solid rgba(255,255,255,0.05); /* Subtle separator */
+}
+
+/* --- Header Styling --- */
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 70px;
+  padding: 0 20px;
+}
+
+.testimonials-header h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 15px 0 10px;
+  color: #ffffff;
+}
+
+.testimonials-header .gradient-text {
+  background: linear-gradient(120deg, #DC2626, #2563EB); /* Nepal Red/Blue Gradient */
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+.testimonials-subtitle {
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* --- Marquee Animation (The Sliding Effect) --- */
+.marquee-container {
+  display: flex;
+  flex-direction: column;
+  gap: 35px; /* Space between the two scrolling rows */
+  position: relative;
+}
+
+/* Fade Edges (Makes it look like it fades in/out) */
+.marquee-container::before, .marquee-container::after {
+  content: ""; 
+  position: absolute; 
+  top: 0; bottom: 0; 
+  width: 150px; 
+  z-index: 2; 
+  pointer-events: none;
+}
+.marquee-container::before { left: 0; background: linear-gradient(to right, #020617, transparent); }
+.marquee-container::after { right: 0; background: linear-gradient(to left, #020617, transparent); }
+
+.marquee-track { 
+  display: flex; 
+  width: max-content; 
+  gap: 30px; 
+}
+.marquee-content { 
+  display: flex; 
+  gap: 30px; 
+}
+
+/* Animation Speeds */
+.scroll-left { animation: scrollLeft 80s linear infinite; }
+.scroll-right { animation: scrollRight 80s linear infinite; }
+
+/* Pause on Hover */
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+/* --- Enhanced Card Design --- */
+.testimonial-card {
+  flex-shrink: 0;
+  width: 380px;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(30, 41, 59, 0.4); /* Glass Effect */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.testimonial-card:hover {
+  background: rgba(30, 41, 59, 0.7);
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Verified Green Line */
+.verified-card { border-left: 3px solid #4ade80; }
+
+/* Glass Shine Effect on Hover */
+.card-shine {
+  position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+  transform: skewX(-25deg);
+  transition: 0s;
+}
+.testimonial-card:hover .card-shine {
+  left: 200%;
+  transition: 0.8s;
+}
+
+/* --- Card Content --- */
+.card-header-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 15px;
+}
+
+.testimonial-rating { color: #FBBF24; font-size: 1rem; letter-spacing: 2px; }
+.inactive-star { color: rgba(255,255,255,0.2); }
+
+.verified-badge {
+  font-size: 0.7rem; color: #4ade80; background: rgba(74, 222, 128, 0.1);
+  padding: 4px 8px; border-radius: 20px; border: 1px solid rgba(74, 222, 128, 0.2);
+  font-weight: 600; text-transform: uppercase;
+}
+
+.testimonial-text {
+  color: #e2e8f0; font-size: 1rem; line-height: 1.6; margin-bottom: 25px;
+  font-style: italic; min-height: 80px; /* Keeps cards aligned height-wise */
+}
+
+/* Author & Meta */
+.testimonial-meta { display: flex; align-items: center; gap: 15px; position: relative; }
+
+.testimonial-avatar {
+  width: 45px; height: 45px; border-radius: 50%;
+  background: linear-gradient(135deg, #2563EB, #0F172A);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 1.2rem;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.testimonial-author { color: #fff; font-weight: 700; font-size: 0.95rem; margin: 0; }
+.testimonial-role { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; margin: 0; letter-spacing: 0.5px; }
+
+.nepal-flag-icon {
+  margin-left: auto; font-size: 1.5rem; opacity: 0.8; filter: grayscale(30%);
+  transition: 0.3s;
+}
+.testimonial-card:hover .nepal-flag-icon { filter: grayscale(0%); transform: scale(1.2) rotate(10deg); }
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .testimonial-card { width: 300px; padding: 20px; }
+  .testimonial-text { font-size: 0.9rem; }
+  .testimonials-header h2 { font-size: 2.5rem; }
+}
+/* Desktop styles (existing code) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  width: 100%;
+}
+
+.header-title {
+  font-size: 24px;
+}
+
+/* ADD THESE media queries */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px;
+    flex-direction: column;
+  }
+  
+  .header-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+  
+  .header-title {
+    font-size: 18px;
+  }
+}

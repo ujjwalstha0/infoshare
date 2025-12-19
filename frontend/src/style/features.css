@@ -1,0 +1,204 @@
+/* =========================================
+   FEATURES SECTION - GRID LAYOUT
+   Matches Case Studies UI
+   ========================================= */
+
+.features-section {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  background: #020617; /* Dark Theme Background */
+  font-family: 'Inter', sans-serif;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Background Glow (Reused from Case Studies) */
+.feature-background-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(var(--color-teal-500-rgb), 0.15) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Header --- */
+.features-section .section-header {
+  text-align: center;
+  margin-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.features-section h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 15px 0 10px;
+  color: #ffffff;
+}
+
+/* --- Grid Layout --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+/* --- Feature Card Style (Same as Case Card) --- */
+.feature-card {
+  background: rgba(30, 41, 59, 0.4); /* Glass Effect */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  height: 100%; /* Ensures equal height in grid */
+}
+
+.feature-card:hover {
+  background: rgba(30, 41, 59, 0.7);
+  transform: translateY(-8px);
+  border-color: rgba(var(--color-teal-300-rgb), 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Shine Effect */
+.feature-card .card-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: skewX(-25deg);
+  transition: 0s;
+  pointer-events: none;
+}
+.feature-card:hover .card-shine {
+  left: 200%;
+  transition: 0.8s;
+}
+
+/* --- Card Internals --- */
+.feature-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-teal-600), #0F172A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.feature-icon {
+  font-size: 1.75rem;
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-card h3 {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.feature-card p {
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Decorative Accent Corner */
+.feature-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at bottom right, rgba(var(--color-teal-500-rgb), 0.2), transparent 70%);
+  border-bottom-right-radius: 24px;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.feature-card:hover .feature-accent {
+  opacity: 1;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr; /* Stack on mobile */
+    gap: 20px;
+  }
+  
+  .feature-card {
+    padding: 24px;
+  }
+  
+  .features-section h2 {
+    font-size: 2.5rem;
+  }
+}
+/* Desktop styles (existing code) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  width: 100%;
+}
+
+.header-title {
+  font-size: 24px;
+}
+
+/* ADD THESE media queries */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px;
+    flex-direction: column;
+  }
+  
+  .header-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+  
+  .header-title {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,159 @@
+/* ========================================
+   SIGNUP STYLES (Teal Theme + Animations + Fixed Text)
+   ======================================== */
+:root {
+  --teal-primary: #26848F;
+  --bg-gradient-signup: linear-gradient(135deg, #fff 0%, #f0fdfa 100%);
+}
+
+#signup-page {
+  min-height: 100vh;
+  background: var(--bg-gradient-signup);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+#signup-page .auth-container-full {
+  width: 100%; max-width: 1100px;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 40px 80px -20px rgba(38, 132, 143, 0.2);
+  overflow: hidden;
+  opacity: 0; transform: scale(0.95);
+  animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
+#signup-page .auth-wrapper-full { display: flex; min-height: 650px; }
+
+/* --- LEFT SIDE (Form) --- */
+#signup-page .auth-form-section { flex: 1; padding: 3rem; display: flex; flex-direction: column; }
+
+/* 🟢 TEXT FIXES START HERE 🟢 */
+
+/* Logo */
+#signup-page .brand-logo { 
+  color: var(--teal-primary); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;
+  display: block; opacity: 1;
+}
+
+/* Headers */
+#signup-page .auth-header h1 { font-size: 2rem; color: #1e293b; margin-bottom: 0.5rem; opacity: 1; }
+#signup-page .auth-header p { color: #64748b; margin-bottom: 2rem; opacity: 1; }
+
+/* Labels & Inputs */
+#signup-page .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.4rem; }
+#signup-page .input-group { position: relative; }
+#signup-page .input-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+#signup-page .form-input { 
+  width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem; border: 2px solid #e2e8f0; 
+  border-radius: 10px; font-size: 0.95rem; background: #f8fafc; transition: all 0.3s;
+  color: #1e293b; /* Visible Text */
+}
+#signup-page .form-input:focus { border-color: var(--teal-primary); background: #fff; outline: none; }
+
+/* Divider */
+#signup-page .auth-divider { text-align: center; margin: 1.5rem 0; position: relative; opacity: 1; }
+#signup-page .auth-divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e2e8f0; }
+#signup-page .auth-divider span { background: #fff; padding: 0 10px; position: relative; color: #94a3b8; font-size: 0.75rem; font-weight: bold; }
+
+/* Footer */
+#signup-page .auth-footer-box { margin-top: auto; padding-top: 1.5rem; text-align: center; border-top: 1px solid #f1f5f9; opacity: 1; }
+#signup-page .auth-footer-box p { color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem; }
+#signup-page .link-btn { background: none; border: none; color: var(--teal-primary); font-weight: 700; cursor: pointer; font-size: 1rem; text-decoration: underline; }
+
+/* Main Button */
+#signup-page .auth-btn-primary {
+  width: 100%; padding: 1rem; background: var(--teal-primary); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 1.5rem;
+  animation: pulseShadow 3s infinite;
+}
+@keyframes pulseShadow {
+  0% { box-shadow: 0 0 0 0 rgba(38, 132, 143, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(38, 132, 143, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(38, 132, 143, 0); }
+}
+
+/* --- RIGHT SIDE (Signup Specific Animation) --- */
+#signup-page .auth-info-section {
+  flex: 0.8; 
+  background: radial-gradient(circle at top right, #2dd4bf, #115e59);
+  position: relative; display: flex; align-items: center; justify-content: center; padding: 3rem; color: white; overflow: hidden;
+}
+
+/* Floating Blobs */
+#signup-page .floating-circle { 
+  position: absolute; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  background: rgba(255,255,255,0.1);
+  animation: morphBlob 8s infinite alternate ease-in-out;
+  filter: blur(40px);
+}
+#signup-page .circle-3 { width: 300px; height: 300px; top: -50px; right: -50px; }
+
+@keyframes morphBlob {
+  0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: translate(0,0) rotate(0deg); }
+  100% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; transform: translate(20px, 20px) rotate(20deg); }
+}
+
+#signup-page .info-content { position: relative; z-index: 10; max-width: 360px; }
+#signup-page .info-content h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+#signup-page .info-content p { opacity: 0.9; margin-bottom: 2.5rem; line-height: 1.6; }
+
+#signup-page .feature-item { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; font-size: 1.05rem; }
+#signup-page .check-badge { 
+  background: rgba(255,255,255,0.2); width: 24px; height: 24px; border-radius: 50%; 
+  display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; 
+}
+
+#signup-page .glass-card-simple {
+  margin-top: 2rem; background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 20px; 
+  border: 1px solid rgba(255,255,255,0.3); text-align: center; font-weight: 600;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; overflow: hidden;
+}
+
+#signup-page .glass-card-simple::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+  background: #00ffcc; box-shadow: 0 0 15px #00ffcc;
+  animation: scan 3s infinite linear;
+}
+@keyframes scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* Responsive */
+@media (max-width: 900px) {
+  #signup-page .auth-wrapper-full { flex-direction: column; }
+  #signup-page .auth-info-section { display: none; }
+  #signup-page .auth-form-section { padding: 2rem; }
+}
+/* Desktop styles (existing code) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  width: 100%;
+}
+
+.header-title {
+  font-size: 24px;
+}
+
+/* ADD THESE media queries */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px;
+    flex-direction: column;
+  }
+  
+  .header-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+  
+  .header-title {
+    font-size: 18px;
+  }
+}
